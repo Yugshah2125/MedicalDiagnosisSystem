@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information - Medical Diagnosis System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page-transition {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .card-hover:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::before {
+            width: 100%;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: #3B82F6;
+        }
+        .smooth-shadow {
+            box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -3px rgba(0, 0, 0, 0.05);
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .medical-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #f1f5f9 50%, #e0f2fe 75%, #f0f9ff 100%);
+            position: relative;
+        }
+        .medical-bg::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="medical-bg text-gray-800 page-transition">
+
+    <!-- Navigation Bar -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50 border-b border-white/20 transition-all duration-300">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <img src="Gemini_Generated_Image_8z9e5b8z9e5b8z9e-removebg-preview.png" alt="Medical Diagnosis System Logo" class="w-12 h-12 object-contain">
+                    <h1 class="text-xl font-bold text-gray-800">Medical Diagnosis System</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium pb-2">Home</a>
+                    <a href="information.html" class="nav-link text-blue-600 font-semibold pb-2 border-b-2 border-blue-600">Information</a>
+                    <a href="diagnosis.html" class="bg-gradient-to-r from-blue-500 via-purple-500 to-purple-600 text-white px-8 py-3 rounded-2xl hover:from-blue-600 hover:via-purple-600 hover:to-purple-700 transition-all duration-300 font-semibold smooth-shadow hover:shadow-2xl transform hover:scale-105">Get Diagnosis</a>
+                </div>
+                <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-6 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                <a href="information.html" class="block text-blue-600 font-semibold">Information</a>
+                <a href="diagnosis.html" class="block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-lg text-center">Get Diagnosis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-16">
+
+        <!-- Header Section -->
+        <section class="text-center mb-24">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl md:text-6xl font-bold text-gray-900 mb-8">Mathematics in Medical Diagnosis</h2>
+                <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                    Discover how mathematical concepts are used in medical diagnosis systems and healthcare analysis.
+                </p>
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-200">
+                    <p class="text-lg text-gray-700 italic">
+                        "Mathematics is the language with which God has written the universe, and in medicine, it helps us decode the mysteries of human health."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mathematical Foundations Section -->
+        <section class="mb-24">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-900 mb-6">Mathematical Foundations in Healthcare</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Mathematics serves as the backbone of modern medical diagnosis, enabling precise analysis, pattern recognition, and predictive modeling.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- Statistics & Probability -->
+                <div class="bg-white rounded-3xl shadow-xl p-10 card-hover border border-gray-100">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-full w-16 h-16 flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-6">Statistics & Probability</h4>
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed"><strong>Diagnostic Accuracy:</strong> Calculating sensitivity, specificity, and predictive values to determine test reliability.</p>
+                        <p class="leading-relaxed"><strong>Risk Assessment:</strong> Using probability models to evaluate disease likelihood based on symptoms and demographics.</p>
+                        <p class="leading-relaxed"><strong>Population Health:</strong> Analyzing epidemiological data to identify disease patterns and outbreak predictions.</p>
+                        <p class="leading-relaxed"><strong>Clinical Trials:</strong> Statistical hypothesis testing to validate treatment effectiveness and safety.</p>
+                    </div>
+                </div>
+
+                <!-- Calculus & Analysis -->
+                <div class="bg-white rounded-3xl shadow-xl p-10 card-hover border border-gray-100">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-full w-16 h-16 flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-6">Calculus & Mathematical Analysis</h4>
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed"><strong>Pharmacokinetics:</strong> Differential equations model drug absorption, distribution, and elimination rates.</p>
+                        <p class="leading-relaxed"><strong>Growth Models:</strong> Exponential and logistic functions describe tumor growth and disease progression.</p>
+                        <p class="leading-relaxed"><strong>Signal Processing:</strong> Fourier analysis for interpreting ECG, EEG, and medical imaging data.</p>
+                        <p class="leading-relaxed"><strong>Optimization:</strong> Finding optimal treatment dosages and scheduling using calculus-based methods.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Linear Algebra -->
+                <div class="bg-white rounded-3xl shadow-xl p-10 card-hover border border-gray-100">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-full w-16 h-16 flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-6">Linear Algebra & Matrices</h4>
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed"><strong>Medical Imaging:</strong> Matrix operations in CT scans, MRI reconstruction, and image enhancement.</p>
+                        <p class="leading-relaxed"><strong>Machine Learning:</strong> Neural networks use matrix multiplication for pattern recognition in diagnostic systems.</p>
+                        <p class="leading-relaxed"><strong>Genetic Analysis:</strong> Matrix methods analyze DNA sequences and protein structures.</p>
+                        <p class="leading-relaxed"><strong>Data Compression:</strong> Singular Value Decomposition reduces medical data storage requirements.</p>
+                    </div>
+                </div>
+
+                <!-- Discrete Mathematics -->
+                <div class="bg-white rounded-3xl shadow-xl p-10 card-hover border border-gray-100">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-full w-16 h-16 flex items-center justify-center mb-8">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                            <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-6">Discrete Mathematics & Logic</h4>
+                    <div class="space-y-4 text-gray-700">
+                        <p class="leading-relaxed"><strong>Decision Trees:</strong> Graph theory creates diagnostic flowcharts and treatment pathways.</p>
+                        <p class="leading-relaxed"><strong>Boolean Logic:</strong> Logical operators in electronic health records and diagnostic algorithms.</p>
+                        <p class="leading-relaxed"><strong>Combinatorics:</strong> Calculating possible drug interactions and treatment combinations.</p>
+                        <p class="leading-relaxed"><strong>Network Analysis:</strong> Modeling disease transmission and healthcare system optimization.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-World Applications Section -->
+        <section class="mb-24">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-900 mb-6">Mathematical Applications in Modern Medicine</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    See how mathematical concepts directly impact patient care and medical breakthroughs.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Medical Imaging -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 card-hover border border-blue-200">
+                    <div class="bg-blue-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Medical Imaging</h4>
+                    <p class="text-gray-700 leading-relaxed">Fourier transforms reconstruct CT and MRI images. Calculus optimizes image quality while minimizing radiation exposure.</p>
+                </div>
+
+                <!-- Drug Development -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 card-hover border border-purple-200">
+                    <div class="bg-purple-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Drug Development</h4>
+                    <p class="text-gray-700 leading-relaxed">Differential equations model drug kinetics. Statistical analysis validates clinical trial results and determines optimal dosages.</p>
+                </div>
+
+                <!-- AI Diagnosis -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 card-hover border border-green-200">
+                    <div class="bg-green-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Diagnostic Algorithms</h4>
+                    <p class="text-gray-700 leading-relaxed">Mathematical algorithms use probability and logic to analyze symptoms and suggest potential conditions for further evaluation.</p>
+                </div>
+
+                <!-- Epidemiology -->
+                <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-8 card-hover border border-red-200">
+                    <div class="bg-red-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Disease Modeling</h4>
+                    <p class="text-gray-700 leading-relaxed">Exponential and logistic models predict disease spread. Graph theory maps transmission networks for outbreak control.</p>
+                </div>
+
+                <!-- Genomics -->
+                <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-8 card-hover border border-yellow-200">
+                    <div class="bg-yellow-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Genetic Analysis</h4>
+                    <p class="text-gray-700 leading-relaxed">Combinatorics analyzes genetic variations. Probability calculates hereditary disease risks and treatment responses.</p>
+                </div>
+
+                <!-- Biostatistics -->
+                <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-2xl p-8 card-hover border border-indigo-200">
+                    <div class="bg-indigo-500 rounded-full w-14 h-14 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Clinical Research</h4>
+                    <p class="text-gray-700 leading-relaxed">Statistical methods design clinical trials, analyze treatment effectiveness, and ensure patient safety through rigorous testing.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future of Mathematics in Medicine -->
+        <section class="mb-24">
+            <div class="bg-gradient-to-r from-indigo-900 to-purple-900 rounded-3xl p-12 text-white">
+                <div class="text-center mb-12">
+                    <h3 class="text-4xl font-bold mb-6">The Future: Mathematics Transforming Healthcare</h3>
+                    <p class="text-xl text-indigo-200 max-w-3xl mx-auto">
+                        Emerging mathematical technologies are revolutionizing how we diagnose, treat, and prevent diseases.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="bg-blue-500 rounded-full w-12 h-12 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Quantum Computing</h4>
+                        <p class="text-indigo-200">Quantum algorithms will solve complex molecular interactions, accelerating drug discovery and personalized medicine.</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="bg-green-500 rounded-full w-12 h-12 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Predictive Analytics</h4>
+                        <p class="text-indigo-200">Advanced statistical models will predict diseases years before symptoms appear, enabling preventive interventions.</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                        <div class="bg-purple-500 rounded-full w-12 h-12 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">Digital Twins</h4>
+                        <p class="text-indigo-200">Mathematical models will create virtual patient replicas for testing treatments before real-world application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mathematical Concepts in Our System -->
+        <section class="mb-24">
+            <div class="bg-white rounded-3xl shadow-2xl p-12 border border-gray-200">
+                <div class="text-center mb-12">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-6">Mathematics Behind Our Diagnosis System</h3>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Our system employs sophisticated mathematical algorithms to provide accurate health assessments.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-600 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-3">Weighted Scoring Algorithm</h4>
+                                <p class="text-gray-700 leading-relaxed">Each symptom receives a mathematical weight based on its diagnostic significance. The system calculates probability scores using linear combinations of weighted factors.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                <span class="text-green-600 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-3">Conditional Probability</h4>
+                                <p class="text-gray-700 leading-relaxed">Bayes' theorem calculates the likelihood of specific conditions given observed symptoms, age, and medical history combinations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                                <span class="text-purple-600 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-3">Decision Tree Logic</h4>
+                                <p class="text-gray-700 leading-relaxed">Boolean algebra and logical operators create branching pathways that guide the diagnostic process based on user responses.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-8">
+                        <h4 class="text-2xl font-bold text-gray-900 mb-6">Mathematical Formula Example</h4>
+                        <div class="bg-white rounded-xl p-6 border border-gray-200 mb-6">
+                            <p class="text-sm text-gray-600 mb-2">Diagnostic Confidence Score:</p>
+                            <div class="font-mono text-lg text-gray-800 mb-4">
+                                Score = Σ(Wi × Si × Ci) / N
+                            </div>
+                            <div class="text-sm text-gray-600 space-y-1">
+                                <p><strong>Wi</strong> = Weight of symptom i</p>
+                                <p><strong>Si</strong> = Severity factor (1-3)</p>
+                                <p><strong>Ci</strong> = Confidence multiplier</p>
+                                <p><strong>N</strong> = Normalization factor</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            This mathematical approach ensures consistent, objective analysis while accounting for symptom interactions and patient-specific factors.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="text-center">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl p-12 text-white">
+                <h3 class="text-3xl font-bold mb-6">Experience Mathematical Precision in Healthcare</h3>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                    Try our diagnosis system and see how mathematical concepts can help organize your health assessment.
+                </p>
+                <a href="diagnosis.html" class="inline-block bg-white text-blue-600 font-bold py-5 px-12 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1">
+                    Start Diagnosis
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="Gemini_Generated_Image_8z9e5b8z9e5b8z9e-removebg-preview.png" alt="Medical Diagnosis System Logo" class="w-10 h-10 object-contain">
+                        <h3 class="text-xl font-bold">Medical Diagnosis System</h3>
+                    </div>
+                    <p class="text-gray-400">Mathematical medical diagnosis system for preliminary health assessment.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="information.html" class="hover:text-white transition-colors">Information</a></li>
+                        <li><a href="diagnosis.html" class="hover:text-white transition-colors">Get Diagnosis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <p class="text-gray-400">For support and inquiries</p>
+                    <p class="text-gray-400">support@medicaldiagnosis.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Medical Diagnosis System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
